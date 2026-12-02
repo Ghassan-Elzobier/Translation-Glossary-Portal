@@ -17,7 +17,8 @@ portal (Clients), not in this repository.
 ## What it is for
 
 Mona keeps her own glossary of verified terms in spreadsheets: a religion sheet,
-and files for legal, medical and military terms and for military ranks by country.
+files for legal, medical and military terms and for military ranks by country,
+and one for agriculture in Sudan.
 She wants it as a web app for her colleagues and other professionals, "for instant
 translation": when they miss a word mid-sentence, they find it in the other
 language. She will keep adding words and sectors (professional is still to come),
@@ -46,11 +47,17 @@ the devices to build for.
 - Transcriptions: Arabic in Latin letters, spelled many ways (Arif, Aarif, Earif).
   Interpreters at OFPRA and the CNDA are expected to know a term's transcription in
   French.
+- Everyday words: Sudanese and other everyday Arabic words sit beside the standard
+  ones, often in the same cell (four words for a scarecrow in one); a variant can
+  say where it is used.
+- Scientific names: plants and animals carry their Latin names (about 190 in the
+  agriculture file), the one name every language shares.
 - Interface languages: TODO(ask): French, Arabic, or both? (pages are in English
   until she says)
 - Right to left: yes, for Arabic text everywhere it appears.
 - Her own terms (never renamed):
-  - sector: the top level (religion, military, medical, legal, professional)
+  - sector: the top level (religion, military, medical, legal, agriculture,
+    professional), a list she can add to
   - section: her own outline inside a sector, in her order
   - to check / verified: the status of an entry (her sheet marks doubts by hand)
 
@@ -65,22 +72,24 @@ Mona edits in the app, and the colleagues she invites search it on their phones,
 online or off, or print what they need.
 
 - [ ] Her files load into the app: the religion sheet and the legal, medical,
-  military and rank files, through a map per tab of which column holds what. Each
-  row becomes an entry with its French, Arabic and English terms, the variants
-  (her " - " lists), transcription, note, sources, sector, section, country and,
-  for ranks, service, all marked "to check". Each tab is marked as hers or as
-  pasted from a published glossary. A report lists terms translated differently
+  military, rank and agriculture files, through a map per tab of which column
+  holds what. Each row becomes an entry with its French, Arabic and English terms,
+  the variants (her " - " lists), transcription, scientific name, note, sources,
+  sector, section, country and, for ranks, service, all marked "to check". A
+  country in brackets after a variant, such as "(السودان)", becomes its country
+  label. Each tab is marked as hers, as pasted from a published glossary, or as
+  notes that stay out of the glossary. A report lists terms translated differently
   within one sector and country.
 - [ ] Search everything: one box for every language, variant, transcription,
-  abbreviation and note, with results as she types, on the phone itself (see "How
-  search behaves").
+  scientific name, abbreviation and note, with results as she types, on the phone
+  itself (see "How search behaves").
 - [ ] Answer at a glance: the equivalent shows large at the top of the results,
   with its sector and country, readable mid-sentence without opening anything.
 - [ ] Entry page: French, Arabic (right to left) and English side by side, with
-  variants and their countries, the transcription, the note, sources as links, and
-  a copy button on each term.
-- [ ] Sectors: religion, military, medical, legal and professional as top-level
-  sections, and a sector filter on search.
+  variants and their countries, the transcription, a plant's or animal's
+  scientific name, the note, sources as links, and a copy button on each term.
+- [ ] Sectors: religion, military, medical, legal, agriculture and professional as
+  top-level sections, a list she can add to, and a sector filter on search.
 - [ ] Country labels: each variant can name the countries, churches or communities
   that use it, and search filters by country.
 - [ ] Rank ladders: each country's ranks by service, lowest to highest, with the
@@ -95,7 +104,8 @@ online or off, or print what they need.
   her verified entries only, never a pasted glossary.
 - [ ] Her editor: add, correct and verify entries (variants, sector, country,
   transcription, note, source, status), from phone or laptop, with a warning when
-  a translation clashes with another in the same sector and country.
+  a translation clashes with another in the same sector and country, and a list
+  of the entries still missing French or Arabic.
 - [ ] Missing-word requests: when a search finds nothing, one tap sends the word to
   her list. Nothing else about searches is stored.
 
@@ -115,10 +125,14 @@ Second version, once the pilot runs:
 - People and places: indexes of names in every language.
 - Feasts page: each feast with its date in both calendars, or its rule.
 - Export: CSV or TBX, for colleagues who keep glossaries in other tools.
+- Units and measures: traditional units (feddan, ardeb, keila, malwa) with the
+  metric value she has checked, and a converter. Her file's values sometimes
+  disagree (an ardeb is 156 kg in one row, 78 kg in another).
 
 After that, if the pilot shows demand: paid access, feast dates worked out each
-year (Coptic and Western) and a converter for dates given in another calendar,
-her tags across sections, favourites and recent searches kept on the phone.
+year (Coptic and Western), a converter for dates given in another calendar and
+Sudan's farming seasons, her tags across sections, favourites and recent searches
+kept on the phone.
 
 ### Not doing
 
@@ -144,6 +158,9 @@ her tags across sections, favourites and recent searches kept on the phone.
 - Transcriptions match loosely: Arif, Aarif, Earif and ‘arīf all find عريف;
   apostrophes, macrons and doubled vowels don't matter.
 - Abbreviations find their entries: JLD, AVC, OF-6.
+- Scientific names count: "Adansonia digitata" finds التبلدي, and once she links
+  an old name to a new one (Acacia nilotica, Vachellia nilotica), either opens
+  the entry.
 - Any variant opens its entry, and pronunciations count.
 - Sector and country filters narrow results.
 - Each result names its sector and country, so the same word in two sectors (canon:
@@ -155,7 +172,8 @@ her tags across sections, favourites and recent searches kept on the phone.
 
 - Source: no design file; build from this brief. Mona sees each screen on a preview
   before it goes live.
-- Brand: TODO(ask): a name for the app, colours she likes, a logo if any.
+- Brand: TODO(ask): a name for the app, colours she likes (a tab in her
+  agriculture file holds one colour, #3a4b62), a logo if any.
 - Devices: phone first (360 to 412 px), then tablet and laptop for her editing and
   for video interviews.
 - Arabic is set right to left and large enough to read at a glance; long terms wrap.
@@ -170,15 +188,17 @@ her tags across sections, favourites and recent searches kept on the phone.
 - Personal data: colleagues' email addresses, for sign-in and invitations only.
   Searches are never stored on the server. A privacy notice before the pilot
   starts: TODO(ask).
-- Her existing data: her religion sheet and her legal, medical, military and rank
-  files, kept in `client-files/` on the owner's machine, never committed. The
-  import reads them from a path given when it runs.
+- Her existing data: her religion sheet and her legal, medical, military, rank and
+  agriculture files, kept in `client-files/` on the owner's machine, never
+  committed. The import reads them from a path given when it runs.
 - Rights: about three quarters of the legal file's rows are pasted from published
   glossaries, and some medical entries follow a published dictionary. In France a
   database's maker can stop others extracting or reusing a substantial part of it,
   so pasted material stays in her own view until each source's licence is checked.
-  Some texts (prayers, Bible translations, notes from websites) may also belong to
-  a publisher or a church body. TODO(ask): is the military lexicon her own work or
+  Her agriculture file holds a page copied from L'Air du Bois, whose content is
+  CC BY-NC-SA 4.0: no commercial use, and copies keep the same licence, so it can
+  never go in a paid version. Some texts (prayers, Bible translations, notes from
+  websites) may also belong to a publisher or a church body. TODO(ask): is the military lexicon her own work or
   a document OFPRA gave her, and may colleagues see it?
 - Third parties the browser may contact: none (the security policy blocks
   everything else).
@@ -214,6 +234,10 @@ her tags across sections, favourites and recent searches kept on the phone.
 - 2026-11-27: Proposed after her four new files: country labels, rank ladders and a
   print view join the first version, and pasted glossaries stay in her own view.
   TODO(ask): Mona's yes. (owner)
+- 2026-12-02: Proposed after her agriculture file: sectors become a list she can
+  add to, scientific names become a field that search finds, her editor lists the
+  entries missing a language, and units with metric values come second.
+  TODO(ask): Mona's yes. (owner)
 
 ## Questions for the client
 
@@ -226,7 +250,14 @@ her tags across sections, favourites and recent searches kept on the phone.
 - Are your colleagues allowed a phone, tablet or laptop in the interview room, and
   in video interviews?
 - Which of the nine countries in the rank file matter most to your colleagues?
-- Do the colours in your files mean anything, such as checked or doubtful?
+- Is the agriculture file about Sudan only, or do its terms hold for every country
+  unless you mark them?
+- Which tabs are notes rather than terms: hair care, the colour code, the links,
+  your farm?
+- One row gives an ardeb as 156 kg and another as 78 kg: which is right, and for
+  which crop?
+- Do the colours in your files mean anything, such as checked or doubtful? And is
+  #3a4b62, the one colour in your colour tab, one you would like for the app?
 - Should there be a glossary on sexual orientation and gender identity? Your files
   hold 4 cells on it.
 - How many colleagues would join a first pilot?

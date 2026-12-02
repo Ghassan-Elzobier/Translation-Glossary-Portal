@@ -9,10 +9,10 @@ before it. Delete this file when they are all open.
 
 - **Scope line:** Her files load into the app.
 - **Outcome:** The entries from her religion sheet and her legal, medical,
-  military and rank files are in the database, in her sectors, sections and
-  countries, all marked "to check", each tab marked as hers or as pasted from a
-  published glossary. A report lists the terms translated differently within one
-  sector and country.
+  military, rank and agriculture files are in the database, in her sectors,
+  sections and countries, all marked "to check", each tab marked as hers, as
+  pasted from a published glossary, or as notes kept out of the glossary. A report
+  lists the terms translated differently within one sector and country.
 - **Checks:**
   - A map per tab says which column holds what (French, Arabic, English,
     variants, transcription, note, sources, country, service), and which rows are
@@ -23,6 +23,12 @@ before it. Delete this file when they are all open.
   - Variants joined by " - " are split, except where " - " joins a rank and its
     insignia ("rank - description"), as in some rank tabs: the map says which, per
     column, and both parts are kept. Web addresses are kept as sources.
+  - A tab with two term columns side by side (French and Arabic, then French and
+    Arabic again, with letter headings between) loads both halves, not the
+    headings.
+  - A variant that is a scientific name ("Genus species", maybe with an author
+    such as "L.") becomes the entry's scientific name; a country in brackets after
+    a variant becomes its country label. Made-up examples in the unit test.
   - Loading the same files twice changes nothing (each row keeps its file, tab
     and row as its source key).
   - A tab marked pasted never reaches a colleague; editors and admins read every
@@ -37,11 +43,12 @@ before it. Delete this file when they are all open.
 
 - **Scope line:** Search everything.
 - **Outcome:** One box finds an entry from any of its languages, variants,
-  transcription, abbreviation or note, as you type, on the phone.
+  transcription, scientific name, abbreviation or note, as you type, on the phone.
 - **Checks:** "How search behaves" in `PROJECT.md`, one unit test per rule
   (accents, the five Arabic rules, the Persian ی, transcriptions spelled several
-  ways, abbreviations, variants, the order of results), and an end-to-end test
-  that types and sees results in under a second at 360 px.
+  ways, abbreviations, scientific names and the old names linked to them,
+  variants, the order of results), and an end-to-end test that types and sees
+  results in under a second at 360 px.
 
 ## 3. Answer at a glance
 
@@ -55,19 +62,20 @@ before it. Delete this file when they are all open.
 
 - **Scope line:** Entry page.
 - **Outcome:** French, Arabic and English side by side, with variants and their
-  countries, the transcription, the note, sources as links and a copy button on
-  each term.
+  countries, the transcription, a plant's or animal's scientific name, the note,
+  sources as links and a copy button on each term.
 - **Checks:** copy puts the exact term on the clipboard; sources open as links;
   Arabic is right to left; the layout holds at 360 px.
 
 ## 5. Sectors and the filter
 
 - **Scope line:** Sectors.
-- **Outcome:** The five sectors as top-level sections, a sector filter on search,
-  and the sector named on every result.
+- **Outcome:** Her sectors (six to start: religion, military, medical, legal,
+  agriculture, professional) as top-level sections, a list she can add to, a
+  sector filter on search, and the sector named on every result.
 - **Checks:** filtering by a sector shows only its entries; an empty sector says
-  so; a word in two sectors (a made-up homonym) shows as two results, each with
-  its sector.
+  so; a sector she adds shows at once and after a reload; a word in two sectors (a
+  made-up homonym) shows as two results, each with its sector.
 
 ## 6. Country labels
 
@@ -126,11 +134,13 @@ before it. Delete this file when they are all open.
 
 - **Scope line:** Her editor.
 - **Outcome:** She adds, corrects and verifies entries from her phone or a
-  laptop, and marks a tab as hers or pasted.
+  laptop, marks a tab as hers or pasted, and works through a list of the entries
+  still missing French or Arabic.
 - **Checks:** a new entry, a correction and a verification each show at once and
   survive a reload; a translation that clashes with another in the same sector
   and country warns her before saving, while the same word in another sector does
-  not; colleagues cannot edit (pgTAP).
+  not; an entry leaves the missing list once both languages are in; colleagues
+  cannot edit (pgTAP).
 
 ## 13. Missing-word requests
 
