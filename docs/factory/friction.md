@@ -9,6 +9,8 @@ Format: `- YYYY-MM-DD · area · what happened · what would have prevented it (
 
 ## Open
 
-- 2026-11-27 · guard · `npm run guard` died with a stack trace in a fresh clone, because `origin/main` had not been fetched · the guard naming the missing ref and the fetch command (done in the template; copy `scripts/guard.mjs` here)
-
 ## Done
+
+- 2026-11-27 · guard · `npm run guard` died with a stack trace in a fresh clone, because `origin/main` had not been fetched · the guard now names the missing ref and the fetch command (copied from the template on 2026-12-02)
+- 2026-12-02 · review · without the `CLAUDE_CODE_OAUTH_TOKEN` secret, the Claude review failed on #1 and its note said only that "the review gave no answer" · the review now checks for the token first, and the note names the missing secret and how to add it (from the template)
+- 2026-12-02 · ci · a pull request opened with labels starts a Guard run per event, and the concurrency group cancelled all but one, leaving cancelled checks (seen in the portal) · the guard has no concurrency group now (from the template)
