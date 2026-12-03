@@ -9,6 +9,8 @@ Format: `- YYYY-MM-DD · area · what happened · what would have prevented it (
 
 ## Open
 
+- 2026-12-03 · ship · a security fix pushed to the branch of #1 after the owner had merged it never reached main, and nothing said so: the push succeeded, no open pull request showed it, and main kept the open redirect · `/ship` checks the pull request is still open before pushing a follow-up (`gh api repos/{owner}/{repo}/pulls/N --jq .state`), and opens a new one from main when it has merged; worth adding to the template's skill too
+
 ## Done
 
 - 2026-12-02 · ci · Integration failed three tries in a row at "Start Supabase" with "address already in use" on 57424 and then 57422: the stack's ports sit inside Linux's range for outgoing connections (32768-60999), so a port npm or a Docker pull had just used stayed taken for about a minute and every 5-second retry failed too · CI reserves the ports in supabase/config.toml before anything connects (net.ipv4.ip_local_reserved_ports); the portal's 554xx block has the same exposure
